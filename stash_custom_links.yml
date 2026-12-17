@@ -1,0 +1,47 @@
+name: Stash Custom Links
+description: Add up to three shortcuts to the Stash navigation menu. / Ajoutez jusqu'à trois raccourcis au menu de Stash.
+version: 1.0.0
+ui:
+  javascript:
+    - links.js
+settings:
+  language:
+    displayName: Language / Langue
+    description: "Tooltips and accessible labels / Infobulles et libellés accessibles — en (default / par défaut), fr."
+    type: STRING
+  url1:
+    displayName: "1 · URL"
+    description: "HTTP(S) only. Leave blank to hide. / HTTP(S) uniquement. Laisser vide pour masquer."
+    type: STRING
+  name1:
+    displayName: "1 · Name / Nom"
+    description: "Defaults to hostname / Par défaut, nom d’hôte"
+    type: STRING
+  icon1:
+    displayName: "1 · Icon / Icône"
+    description: "link (default / par défaut), vr, play"
+    type: STRING
+  url2:
+    displayName: "2 · URL"
+    description: "HTTP(S) only. Leave blank to hide. / HTTP(S) uniquement. Laisser vide pour masquer."
+    type: STRING
+  name2:
+    displayName: "2 · Name / Nom"
+    description: "Defaults to hostname / Par défaut, nom d’hôte"
+    type: STRING
+  icon2:
+    displayName: "2 · Icon / Icône"
+    description: "link (default / par défaut), vr, play"
+    type: STRING
+  url3:
+    displayName: "3 · URL"
+    description: "HTTP(S) only. Leave blank to hide. / HTTP(S) uniquement. Laisser vide pour masquer."
+    type: STRING
+  name3:
+    displayName: "3 · Name / Nom"
+    description: "Defaults to hostname / Par défaut, nom d’hôte"
+    type: STRING
+  icon3:
+    displayName: "3 · Icon / Icône"
+    description: "link (default / par défaut), vr, play"
+    type: STRING
