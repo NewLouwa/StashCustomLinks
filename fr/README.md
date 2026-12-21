@@ -1,68 +1,87 @@
 # Stash Custom Links
 
-[English](../README.md) · Version 1.2.0
+[English](../README.md) · [Installation et mise à jour](#installation) · [Exemple guidé](#exemple) · [Dépannage](#aide)
 
-Ajoutez jusqu’à trois raccourcis au menu de navigation de Stash. Chaque lien ouvre un nouvel onglet. Le plugin fonctionne dans le navigateur sans service supplémentaire, Python ou Node.js.
+**Placez vos raccourcis préférés à côté de Scènes et Images ou gardez-les à portée de clic quand le menu est fermé.** Regroupez les boutons de vos plugins et ajoutez jusqu’à trois liens web. Chaque navigateur peut avoir son propre classement.
 
-## Organiser le menu
+![Menu de Stash ouvert avec Cinéma dans la grille principale, Guide dans Outils et Casque VR dans Lecture](images/menu.png)
 
-Ouvrez le menu **☰** puis cliquez sur **Organiser** à droite de la première catégorie. Cette fonction est disponible à partir de la version 1.1.0. Si le bouton manque, vérifiez que **Liens uniquement** est désactivé puis actualisez la page.
+*Cinéma rejoint les catégories principales. Les autres raccourcis restent classés en dessous, avec le bouton Organiser à droite.*
 
-![Menu ouvert avec le bouton Organiser à droite de Lecteurs et la catégorie Outils en dessous](images/menu.png)
-
-1. **Créez une catégorie** en saisissant son nom dans le champ à droite du raccourci. Tapez `Lecteurs` pour Stash-VR, puis sélectionnez ce même nom pour Audio. Tapez `Outils` pour Stats.
-2. **Déplacez un raccourci** avec **↑** et **↓**. Remontez Stash-VR au-dessus d’Audio pour le placer en premier. Pour afficher Outils avant Lecteurs, remontez Stats au-dessus des deux lecteurs. La première ligne de chaque catégorie détermine sa position.
-3. Cochez **Principale** pour placer un raccourci après les catégories natives. Décochez-la pour retrouver sa catégorie précédente. **Barre** permet de le garder visible quand le menu est fermé. Les deux cases sont indépendantes. Cliquez sur **Enregistrer** pour conserver vos choix dans ce navigateur.
-
-Le paramètre **Classement par défaut** accepte un préréglage JSON facultatif, par exemple `{"primary":["Audio","GIFs"],"groups":{"Lecture":["Audio","GIFs","TV"]}}`. Les noms doivent correspondre aux libellés détectés. Les choix déjà enregistrés dans le navigateur restent prioritaires. Aucun CSS ni JavaScript personnalisé requis.
-
-![Fenêtre de classement avec Stash-VR et Audio cochés, Stats décoché et les flèches de déplacement à droite](images/organize.png)
-
-Refermez le menu. Stash-VR et Audio restent dans la barre dans cet ordre. Stats reste accessible dans le menu déplié.
-
-![Barre de navigation repliée avec Stash-VR suivi d’Audio](images/bar.png)
-
-Les préférences (dont les adresses des liens classés) restent dans le stockage local du navigateur pour cette origine, partagé entre comptes du même profil. Évitez les URL avec des secrets. Les boutons absents restent mémorisés. Le mode **Liens uniquement** restaure la présentation d’origine après actualisation. Stash natif suffit. Ember est facultatif.
-
-La détection cible les liens et boutons simples avec libellé dans les groupes de navigation Stash 0.32.1. Les menus complexes, formulaires et commandes sans nom restent à leur place. Les doublons sont identifiés par URL ou, pour une action, par identifiant ou libellé. Une extension qui exige un clic physique sur son bouton original ou un ancrage visible peut être incompatible.
+<a name="installation"></a>
 
 ## Installation et mise à jour
 
-Utilisez **une seule source**. Si Custom Links est déjà installé depuis une source, conservez-la et recherchez les mises à jour. La [source directe du plugin](https://raw.githubusercontent.com/NewLouwa/StashCustomLinks/main/dist/index.yml) convient aussi si vous souhaitez uniquement ce plugin.
+Testé avec **Stash 0.32.1** et **Custom Links 1.2.0**. Le plugin fonctionne dans le navigateur avec l’interface native de Stash. Aucun thème, CSS personnalisé, conteneur ou logiciel supplémentaire requis.
 
-1. Dans **Paramètres → Plugins → Plugins disponibles**, ajoutez une seule fois la [source commune NewLouwa](https://raw.githubusercontent.com/NewLouwa/Stash-Plugins/main/index.yml). Utilisez le nom `NewLouwa` et le chemin local `newlouwa`. Les sources GitHub Pages existantes restent utilisables.
-2. Sélectionnez **Stash Custom Links**, installez-le puis actualisez la page. Aucun service supplémentaire ni thème requis.
-3. Pour les mises à jour, utilisez **Plugins installés**. Si vous utilisez déjà une autre source, attendez que la mise à jour y soit proposée pour éviter une double installation.
+1. Ouvrez **Paramètres → Plugins → Plugins disponibles → Ajouter une source**. Si vous utilisez déjà NewLouwa, passez à l’étape suivante. Indiquez `NewLouwa` comme nom et `newlouwa` comme chemin local. Collez cette URL.
 
-### Installation manuelle de secours
+   ```text
+   https://newlouwa.github.io/Stash-Plugins/index.yml
+   ```
 
-**Depuis le ZIP** — Décompressez [stash_custom_links.zip](../dist/stash_custom_links.zip) dans un nouveau dossier `stash_custom_links` du répertoire des plugins de Stash. Le manifeste, la feuille CSS et les deux fichiers JavaScript doivent se trouver directement dans ce dossier. Rechargez les plugins puis la page. Utilisez une seule méthode d’installation.
+2. Dépliez **NewLouwa**, cochez **Stash Custom Links** et cliquez sur **Installer**. Actualisez la page.
+3. Ouvrez **☰ → Organiser**. Si aucun raccourci n’est encore détecté, ajoutez d’abord un lien comme dans l’exemple ci-dessous.
 
-## Ajouter un raccourci
+**Mises à jour** · Dans **Plugins installés**, recherchez les mises à jour, sélectionnez Custom Links, cliquez sur **Mettre à jour** et actualisez la page. Conservez la source d’origine si le plugin est déjà installé. Utilisez une seule méthode d’installation par instance.
 
-Ouvrez Paramètres → Plugins → Stash Custom Links. Enregistrez vos réglages et actualisez la page.
+<details>
+<summary>Installation manuelle par ZIP et désinstallation</summary>
 
-| Réglage | Exemple | Comportement |
-| --- | --- | --- |
-| 1 · URL | `http://example.org:9666/` | Remplacez cet exemple par une adresse accessible depuis votre navigateur. Laissez vide pour masquer le lien. |
-| 1 · Nom | Stash-VR | Par défaut, le nom d’hôte. |
-| 1 · Icône | `vr` | Choisissez `link`, `vr` ou `play`. |
-| Langue | `fr` | Infobulles et libellés accessibles en français. L’anglais est utilisé par défaut. Les réglages affichent les deux langues. |
+Décompressez [stash_custom_links.zip](../dist/stash_custom_links.zip) dans un dossier `stash_custom_links` du répertoire des plugins de Stash. Le fichier YAML, les deux scripts et la feuille de style doivent se trouver directement dans ce dossier. Cliquez sur **Recharger les plugins** et actualisez la page. Pour une mise à jour manuelle, remplacez les fichiers dans ce même dossier.
 
-Répétez pour les emplacements 2 et 3 si nécessaire. Sur grand écran, le menu peut apparaître dans la barre supérieure. Stash-VR reste un service distinct à installer et à démarrer séparément.
+Pour retirer le plugin, utilisez **Désinstaller** si Stash le gère. Sinon, supprimez uniquement le dossier installé manuellement. Rechargez les plugins et actualisez la page. Les préférences du navigateur peuvent subsister.
 
-## Confidentialité et dépannage
+</details>
 
-Tous les utilisateurs de cette instance peuvent voir les liens. N’y mettez aucun jeton ni mot de passe. Le plugin lit les réglages des plugins au chargement de la page. Il contacte les destinations uniquement à l’ouverture d’un lien. Il accepte HTTP et HTTPS et ignore les doublons, les adresses invalides et les identifiants intégrés à l’URL.
+<a name="exemple"></a>
 
-Si un lien manque, vérifiez son URL, rechargez la page et vérifiez la disponibilité du point d’extension MainNavBar.MenuItems. Testez l’adresse dans le même navigateur si le service est inaccessible. Retirez séparément tout ancien raccourci manuel vers la même destination.
+## Exemple guidé
 
-Pour désinstaller, supprimez le plugin dans Stash ou retirez le dossier extrait manuellement, puis rechargez les plugins et la page.
+Dans **Paramètres → Plugins → Stash Custom Links**, réglez **Langue** sur `fr` et remplissez les trois emplacements. Remplacez les adresses fictives par des pages accessibles depuis votre navigateur. Chaque lien ouvre un nouvel onglet.
 
-## Développement
+| N° | Nom | URL d’exemple | Icône |
+| --- | --- | --- | --- |
+| 1 | Guide | `https://example.org/guide` | `link` |
+| 2 | Cinéma | `https://example.org/cinema` | `play` |
+| 3 | Casque VR | `https://example.org/vr` | `vr` |
 
-Exécutez `node --test links.test.cjs` avec Node.js 20+ et `python build.py` avec Python 3.10+. Versionnez le ZIP et son index ensemble. Actualisez la date dans le script de construction et la version dans le manifeste à chaque publication. Les tests simulent le menu. Vérifiez l’installation sur une instance isolée avant publication.
+Enregistrez, actualisez la page et ouvrez **☰ → Organiser**.
 
-[Historique](CHANGELOG.md) · [Signalement](SECURITY.md)
+1. Remontez **Cinéma** au-dessus de **Guide** avec ↑. Saisissez **Lecture** pour Cinéma et Casque VR, puis **Outils** pour Guide.
+2. Cochez **Principale** pour Cinéma. Sa catégorie devient grisée. Décochez cette case pour remettre Cinéma dans Lecture.
+3. Cochez **Barre** pour Cinéma et Casque VR. Laissez les deux cases vides pour Guide. Cliquez sur **Enregistrer**.
 
-[Licence MIT](../LICENSE)
+![Fenêtre Organiser avec les deux cases cochées pour Cinéma, aucune pour Guide et seulement Barre pour Casque VR](images/organize.png)
+
+*Principale agit sur la grille du menu ouvert. Barre agit sur le menu fermé. Les flèches déplacent les raccourcis. La première entrée visible de chaque catégorie détermine sa position.*
+
+![Barre repliée avec Cinéma et Casque VR à côté des commandes natives](images/bar.png)
+
+*Fermez le menu. Cinéma et Casque VR restent accessibles. Vous retrouverez Guide dans Outils.*
+
+## Réglages et confidentialité
+
+- **Liens** · Effacez une URL pour masquer son emplacement. Sans nom, le plugin affiche le nom d’hôte. Les icônes disponibles sont `link`, `play` et `vr`. Choisir une icône ne lance ni n’installe de lecteur.
+- **Langue** · Utilisez `en` (anglais par défaut) ou `fr`. **Liens uniquement** conserve les liens et rétablit la navigation d’origine. Actualisez la page après toute modification des paramètres du plugin.
+- **Visibilité** · Tous les utilisateurs de l’instance ont accès aux liens configurés. Le navigateur conserve localement le classement et les adresses pour chaque site. Les comptes qui utilisent le même profil de navigateur sur ce site partagent ces préférences. N’insérez jamais de mot de passe ni de jeton dans les URL.
+- **Classement par défaut** · Les administrateurs peuvent coller ce préréglage JSON facultatif dans le champ correspondant. Reprenez les libellés exacts des raccourcis détectés. Les choix déjà enregistrés restent prioritaires.
+
+```json
+{"primary":["Cinéma"],"groups":{"Outils":["Guide"],"Lecture":["Cinéma","Casque VR"]}}
+```
+
+<a name="aide"></a>
+
+## Dépannage
+
+| Symptôme | Vérification |
+| --- | --- |
+| Organiser est absent | Désactivez **Liens uniquement**, ajoutez un lien valide, actualisez et ouvrez ☰. L’éditeur apparaît dès qu’un raccourci est détecté. |
+| Un lien manque | Utilisez une adresse HTTP ou HTTPS distincte sans identifiants intégrés. Les destinations mal formées ou en double sont ignorées. |
+| Un bouton reste à sa place | Le plugin détecte les liens et boutons simples avec libellé, même ajoutés tardivement. Les formulaires, menus complexes et commandes sans nom restent en place. Certaines extensions exigent un clic direct sur leur bouton d’origine. |
+| Le classement diffère ailleurs | Le stockage dépend du profil de navigateur et de l’adresse du site. Autorisez le stockage local et enregistrez à nouveau. |
+
+**Périmètre des tests** · Les captures proviennent d’une instance Stash Docker isolée, avec des liens fictifs et une bibliothèque vide. L’installation depuis le catalogue commun, le tri, les épingles, la persistance après actualisation et l’ouverture dans un nouvel onglet ont été vérifiés dans Edge. L’installation manuelle par ZIP a aussi été testée sur une instance vierge de Stash 0.32.1 sous Windows avec **Recharger les plugins**. Les adresses d’exemple sont fictives.
+
+[Historique](CHANGELOG.md) · [Signalement privé](SECURITY.md) · [Licence MIT](../LICENSE)

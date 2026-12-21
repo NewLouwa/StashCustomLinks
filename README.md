@@ -1,68 +1,81 @@
 # Stash Custom Links
 
-[Français](fr/README.md) · Version 1.2.0
+[Français](fr/README.md) · [Install and update](#install-and-update) · [Try the layout](#try-the-layout) · [Troubleshooting](#troubleshooting)
 
-Add up to three shortcuts to the Stash navigation menu. Each opens in a new tab. The plugin runs in the browser and needs no server process, Python or Node.js at runtime.
+**Put your favorite shortcuts beside Scenes and Images, or keep them one click away when the menu is closed.** Group existing plugin buttons and add up to three web links. Each browser can have its own layout.
 
-## Organize the menu
+![Expanded Stash menu with Cinema beside the library entries, Guide under Tools and VR headset under Players](images/menu.png)
 
-Open the **☰** menu and select **Organize** next to the first category. This feature requires version 1.1.0 or later. If the button is missing, check that **Links only** is off and reload the page.
-
-![Expanded menu with the Organize button next to Players and two categories](images/menu.png)
-
-1. **Create a category** by typing its name in the field beside a shortcut. Enter `Players` for Stash-VR and select the same name for Audio. Enter `Tools` for Stats.
-2. **Move a shortcut** with **↑** and **↓**. Move Stash-VR above Audio to put it first. To show Tools first, move Stats above both players. The first occurrence of each category determines its position.
-3. Check **Main** to display a shortcut after the native library entries. Clear it to return to its previous category. **Bar** independently pins the shortcut when the menu is closed. Select **Save**. Both choices are local to this browser.
-
-Administrators can optionally set **Default layout** to a JSON preset such as `{"primary":["Audio","GIFs"],"groups":{"Players":["Audio","GIFs","TV"]}}`. Names must match detected labels exactly. Existing browser choices take priority. No custom CSS or JavaScript is needed.
-
-![Shortcut editor with Stash-VR and Audio checked, Stats unchecked and arrows to reorder each item](images/organize.png)
-
-Close the menu. Stash-VR and Audio stay on the bar in that order. Stats remains available in the expanded menu.
-
-![Closed navigation bar with Stash-VR followed by Audio](images/bar.png)
-
-Preferences (including organized link URLs) use browser local storage for this origin, shared by accounts in the same browser profile. Avoid URLs containing secrets. Missing buttons retain their preferences. Enable **Links only** and reload to restore the original layout. Works with stock Stash. Ember is optional.
-
-Discovery targets simple labeled links and buttons in Stash 0.32.1 navigation groups. Complex menus, forms and unnamed controls stay in place. Entries are matched by URL or, for actions, ID or label. Extensions requiring a trusted click on their original control or a visible anchor may be incompatible.
+*Cinema joins the main row. The other shortcuts stay grouped below, with Organize on the right.*
 
 ## Install and update
 
-Use **one source only**. If Custom Links is already installed from a source, keep it and check for updates. The [direct plugin source](https://raw.githubusercontent.com/NewLouwa/StashCustomLinks/main/dist/index.yml) also works for users who only want this plugin.
+Tested with **Stash 0.32.1** and **Custom Links 1.2.0**. Runs in the browser with the stock Stash interface. No theme, custom CSS, additional container or runtime is required.
 
-1. In **Settings → Plugins → Available Plugins**, add the [shared NewLouwa source](https://raw.githubusercontent.com/NewLouwa/Stash-Plugins/main/index.yml) once. Use `NewLouwa` as the name and `newlouwa` as the local path. Existing GitHub Pages sources work too.
-2. Select **Stash Custom Links**, install it and refresh the browser. No extra service or theme is required.
-3. Use **Installed Plugins** for future updates. If you already use a different source, update from that source when available. Avoid installing a second copy.
+1. Go to **Settings → Plugins → Available Plugins → Add source**. Skip this step if you already use NewLouwa. Set the name to `NewLouwa`, the local path to `newlouwa` and paste this URL.
 
-### Manual fallback
+   ```text
+   https://newlouwa.github.io/Stash-Plugins/index.yml
+   ```
 
-**From a ZIP** — Extract [stash_custom_links.zip](dist/stash_custom_links.zip) to a new folder named `stash_custom_links` under the Stash plugins directory. The manifest, CSS and JavaScript files belong directly in that folder. Reload plugins in Stash and refresh your browser. Use only one installation method.
+2. Expand **NewLouwa**, select **Stash Custom Links** and click **Install**. Refresh the page.
+3. Open **☰ → Organize**. If no shortcuts are detected yet, add a link below first.
 
-## Add a shortcut
+**Updates** · Under **Installed Plugins**, check for updates, select Custom Links, click **Update** and refresh. Keep your original source if already installed. Use one installation method per instance.
 
-Open Settings → Plugins → Stash Custom Links. Save your settings and reload the page.
+<details>
+<summary>Manual ZIP installation and removal</summary>
 
-| Setting | Example | Behavior |
-| --- | --- | --- |
-| 1 · URL | `http://example.org:9666/` | Replace the example with the actual address reachable from the browser. A blank URL hides the entry. |
-| 1 · Name | Stash-VR | Defaults to the hostname. |
-| 1 · Icon | `vr` | Choose `link`, `vr` or `play`. |
-| Language | `en` | English by default. Use `fr` for French tooltips and accessible labels. Settings labels show both languages. |
+Extract [stash_custom_links.zip](dist/stash_custom_links.zip) into a folder named `stash_custom_links` in the Stash plugins directory. The YAML file, both scripts and the stylesheet must sit directly inside that folder. Click **Reload plugins** and refresh. For manual updates, replace the files in that same folder.
 
-Repeat for slots 2 and 3 if needed. The menu can appear in the top bar on wide screens. Stash-VR is a separate service. This plugin does not start or install it.
+To remove the plugin, use **Uninstall** for a managed package or remove just the manually installed folder. Reload plugins and refresh. Browser preferences may remain.
 
-## Privacy and troubleshooting
+</details>
 
-Only use URLs suitable for everyone with access to this Stash instance. Never include tokens or passwords. The plugin reads Stash plugin settings once per page load. It does not contact linked services until a link is opened. Only HTTP and HTTPS links are accepted. Malformed URLs, embedded credentials and duplicate destinations are skipped.
+## Try the layout
 
-If a link is missing, check the URL, reload the page and verify that Stash exposes the MainNavBar.MenuItems plugin hook. If the service is unreachable, test the address in the same browser. Remove any earlier manual shortcut to the same destination separately.
+In **Settings → Plugins → Stash Custom Links**, enter these examples in slots 1–3. Replace the sample addresses with pages your browser can reach. Each opens in a new tab.
 
-To uninstall, remove the plugin using Stash or remove the manually extracted folder, reload plugins and refresh the page.
+| Slot | Name | Example URL | Icon |
+| --- | --- | --- | --- |
+| 1 | Guide | `https://example.org/guide` | `link` |
+| 2 | Cinema | `https://example.org/cinema` | `play` |
+| 3 | VR headset | `https://example.org/vr` | `vr` |
 
-## Development
+Save and refresh. Open **☰ → Organize**.
 
-Run `node --test links.test.cjs` with Node.js 20+ and `python build.py` with Python 3.10+. Commit the generated ZIP and index together. Update the release date in the builder and the version in the manifest for each release. The automated checks mock the navigation API. Verify installation on an isolated Stash instance before release.
+1. Move **Cinema** above **Guide** with ↑. Set Cinema and VR headset to **Players** and Guide to **Tools**.
+2. Check **Main** for Cinema. Its category turns gray. Uncheck Main later to return it to Players.
+3. Check **Bar** for Cinema and VR headset. Leave both boxes clear for Guide. Select **Save**.
 
-[Release notes](CHANGELOG.md) · [Reporting issues](SECURITY.md)
+![Organize dialog with Main and Bar enabled for Cinema, neither for Guide and Bar only for VR headset](images/organize.png)
 
-[MIT License](LICENSE)
+*Main controls the expanded library row. Bar controls the closed menu. The arrows set shortcut order and the first visible entry in each group sets category order.*
+
+![Closed navigation bar showing Cinema and VR headset alongside native actions](images/bar.png)
+
+*Close the menu. Cinema and VR headset stay available, while Guide remains under Tools.*
+
+## Settings and privacy
+
+- **Links** · A blank URL removes that slot. A blank name uses the hostname. Icons are `link`, `play` and `vr`. An icon does not install or start a player.
+- **Language** · Use `en` (default) or `fr`. **Links only** keeps the links and restores the original navigation. Refresh after changing plugin settings.
+- **Scope** · Configured links are shared across the instance. Layout choices and link addresses are stored locally per site and browser profile, shared across accounts using that profile. Never put credentials or tokens in URLs.
+- **Default layout** · Administrators can optionally paste the following JSON into this setting. Use exact shortcut labels. Saved choices take priority.
+
+```json
+{"primary":["Cinema"],"groups":{"Tools":["Guide"],"Players":["Cinema","VR headset"]}}
+```
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Organize is missing | Turn off **Links only**, add a valid link, refresh and open ☰. The editor needs at least one detected shortcut. |
+| A link is missing | Use a distinct HTTP or HTTPS address without embedded credentials. Malformed or duplicate destinations are skipped. |
+| A plugin button stays in place | Discovery handles simple labeled navigation buttons and links, including late additions. Forms, complex menus and unnamed controls stay in place. Some extensions need a direct click on their original control. |
+| A layout looks different elsewhere | Browser profiles and site addresses have separate storage. Allow local storage and save again. |
+
+**Test scope** · The screenshots use an isolated Stash Docker instance with fictitious links and an empty library. The shared catalog installation, ordering, pins, reload and new-tab behavior were checked in Edge. Manual ZIP installation was also tested on a clean Windows instance of Stash 0.32.1 using **Reload plugins**. The example destinations are placeholders.
+
+[Release notes](CHANGELOG.md) · [Report an issue privately](SECURITY.md) · [MIT license](LICENSE)
