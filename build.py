@@ -12,7 +12,7 @@ manifest = plugin + ".yml"
 version = re.search(r"^version: ([0-9.]+)$", (root / manifest).read_text(encoding="utf8"), re.M)[1]
 archive = dest / (plugin + ".zip")
 with ZipFile(archive, "w") as package:
-    for name in (manifest, "links.js", "LICENSE"):
+    for name in (manifest, "links.js", "organizer.js", "organizer.css", "LICENSE"):
         entry = ZipInfo(name, (2026, 12, 17, 0, 0, 0))
         entry.create_system = 3
         entry.external_attr = 0o100644 << 16
@@ -23,7 +23,7 @@ digest = sha256(archive.read_bytes()).hexdigest()
   metadata:
     description: Configurable navigation shortcuts for Stash.
   version: "{version}"
-  date: "2026-12-17 00:00:00"
+  date: "2026-12-21 05:22:00"
   path: {archive.name}
   sha256: {digest}
   requires: []

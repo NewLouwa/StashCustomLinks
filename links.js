@@ -39,7 +39,9 @@
       return response.json();
     }).then(result => {
       if (result.errors || !result.data?.configuration) throw Error();
-      return parse(result.data.configuration.plugins?.[key] || {});
+      const settings = result.data.configuration.plugins?.[key] || {};
+      if (!settings.disableOrganizer) window.__sclOrganizer?.(String(settings.language || "").trim().toLowerCase() === "fr");
+      return parse(settings);
     }).catch(() => {
       console.warn("Stash Custom Links — Settings unavailable / Paramètres indisponibles");
       return [];

@@ -1,0 +1,49 @@
+body .top-nav.scl-nav .scl-source, body .scl-nav .scl-pins[hidden], .scl-panel:empty {display:none!important}
+body .top-nav.scl-nav .nav-menu-toggle {display:block!important;flex:none;position:sticky;left:0;order:-1;background:var(--surface,#243746);z-index:3}
+body .top-nav.scl-nav .navbar-buttons {min-width:0;overflow-x:auto;scrollbar-width:thin;align-items:center;justify-content:safe flex-end;flex-wrap:nowrap}
+body .top-nav.scl-nav .navbar-buttons>* {flex:none}
+body .top-nav.scl-nav .navbar-collapse {overflow:auto;max-height:calc(100dvh - 65px);flex-direction:column!important;align-items:stretch!important}
+body .top-nav.scl-nav .navbar-collapse>.navbar-nav {flex:none!important;order:2;justify-content:center;flex-direction:row;flex-wrap:wrap}
+body .top-nav.scl-nav .navbar-collapse>.navbar-nav:first-child {order:0;min-width:0!important;justify-content:center}
+body .top-nav.scl-nav .navbar-collapse.show {display:flex!important}
+body .top-nav.scl-nav .navbar-collapse.collapse:not(.show) {display:none!important}
+@media(min-width:1200px){
+ body .top-nav.scl-nav.navbar {height:48px;flex-wrap:nowrap}
+ body .top-nav.scl-nav.navbar:has(.ember-search) {height:68px}
+ body:has(.scl-nav .ember-search) {padding-top:68px!important}
+ body .top-nav.scl-nav .navbar-collapse>.navbar-nav:not(:first-child)>.nav-utility:is([href="/stats"],[href="/settings"],[href*="opencollective.com/stashapp"],:has([data-icon="circle-question"])) {display:none!important}
+ body .top-nav.scl-nav .navbar-collapse {position:absolute;top:100%;left:0;right:0;box-shadow:0 10px 24px #0006;max-height:calc(100dvh - 70px)}
+ body .top-nav.scl-nav .navbar-collapse>.navbar-nav:first-child {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,960px);margin:8px auto}
+ body .top-nav.scl-nav .navbar-collapse .nav-link .btn {display:flex!important;width:100%;height:auto!important;flex-direction:column;padding:10px!important;text-transform:none;white-space:normal;font-size:14px}
+ body .top-nav.scl-nav .navbar-collapse .nav-link .nav-menu-icon {display:block!important;height:30px;width:34px;margin:0 0 7px!important}
+}
+.scl-panel {order:1;width:min(100%,960px);margin:0 auto;padding:0 12px 12px;flex:none}
+.scl-heading,.scl-footer,.scl-pins,.scl-row label {display:flex;align-items:center;gap:8px}
+.scl-heading {border-top:1px solid #ffffff24;justify-content:space-between;padding:9px 5px 4px;color:var(--ember,#aacce0);overflow-wrap:anywhere}
+.scl-heading strong,.scl-head {font-size:12px;letter-spacing:1.3px;text-transform:uppercase}
+.scl-heading .scl-edit {font-size:13px;border:1px solid #ffffff40;border-radius:6px;padding:4px 12px;color:inherit}
+.scl-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.scl-nav .scl-item.btn {color:inherit;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;border-radius:6px;padding:9px}
+.scl-nav .scl-item:hover,.scl-nav .scl-edit:hover {color:var(--ember,#fff);background:#ffffff14}
+.scl-nav .scl-grid .scl-item {flex-direction:column;white-space:normal;overflow-wrap:anywhere;min-width:0}
+body .scl-nav .scl-item>:first-child {display:block!important;width:1.2em;height:1em;font-size:28px;line-height:1;margin:0!important}
+.scl-pins {padding-left:6px;white-space:nowrap;gap:2px}
+body .scl-nav .scl-pins .scl-item>:first-child {font-size:16px}
+.scl-dialog {background:var(--surface,#233643);color:#f4f7fa;border:1px solid #ffffff30;border-radius:12px;padding:22px;width:min(640px,96vw);max-height:90dvh;box-shadow:0 14px 60px #0007}
+.scl-dialog::backdrop {background:#050a10b8}
+.scl-dialog p {font-size:14px;opacity:.82}
+.scl-list {max-height:48dvh;overflow:auto}
+.scl-head {padding-bottom:8px;color:var(--ember,#aacce0)}
+.scl-row {display:grid;grid-template-columns:1fr 40% 34px 34px;gap:5px;border-top:1px solid #ffffff1f;align-items:center;padding:7px 0}
+.scl-row label {margin:0;overflow-wrap:anywhere;min-width:0}
+.scl-row input[type=checkbox] {width:17px;height:17px;flex:none;accent-color:var(--ember,#56b8ec)}
+.scl-row .btn {padding:4px;font-size:19px;color:inherit}
+.scl-footer {justify-content:flex-end;margin-top:16px}
+@media(max-width:767px){
+ .scl-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .scl-dialog {padding:12px}
+ .scl-row {font-size:13px;grid-template-columns:1fr 36% 26px 26px}
+ .scl-row .form-control {font-size:13px;padding:5px}
+ .scl-nav .scl-item.btn {font-size:12px;padding:6px}
+ .scl-nav .scl-pins .scl-item:has(svg) .scl-name {display:none}
+}

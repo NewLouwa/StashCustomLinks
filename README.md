@@ -1,16 +1,28 @@
 # Stash Custom Links
 
-[Français](fr/README.md) · Version 1.0.0
+[Français](fr/README.md) · Version 1.1.0
 
 Add up to three shortcuts to the Stash navigation menu. Each opens in a new tab. The plugin runs in the browser and needs no server process, Python or Node.js at runtime.
 
-## Install
+## Organize the menu
 
-**From a published source** — Open Settings → Plugins → Available Plugins → Add Source. Paste the raw URL of [dist/index.yml](dist/index.yml) from the publisher's repository. Install **Stash Custom Links** and refresh the page.
+Open the Stash menu and choose **Organize** beside the first category. Check shortcuts to keep in the closed bar. The expanded menu shows all entries by category. Type a category name or select an existing one. Arrows order the pins and entries within each category. The first entry in each category sets category order. Select **Save**.
 
-https://raw.githubusercontent.com/NewLouwa/StashCustomLinks/main/dist/index.yml
+Preferences (including organized link URLs) use browser local storage for this origin, shared by accounts in the same browser profile. Avoid URLs containing secrets. Missing buttons retain their preferences. Enable **Links only** and reload to restore the original layout. Works with stock Stash. Ember is optional.
 
-**From a ZIP** — Extract [stash_custom_links.zip](dist/stash_custom_links.zip) to a new folder named `stash_custom_links` under the Stash plugins directory. The manifest and JavaScript file belong directly in that folder. Reload plugins in Stash and refresh your browser. Use only one installation method.
+Discovery targets simple labeled links and buttons in Stash 0.32.1 navigation groups. Complex menus, forms and unnamed controls stay in place. Entries are matched by URL or, for actions, ID or label. Extensions requiring a trusted click on their original control or a visible anchor may be incompatible.
+
+## Install and update
+
+Use **one source only**. If Custom Links is already installed from a source, keep it and check for updates. The [direct plugin source](https://raw.githubusercontent.com/NewLouwa/StashCustomLinks/main/dist/index.yml) also works for users who only want this plugin.
+
+1. In **Settings → Plugins → Available Plugins**, add the [shared NewLouwa source](https://raw.githubusercontent.com/NewLouwa/Stash-Plugins/main/index.yml) once. Use `NewLouwa` as the name and `newlouwa` as the local path. Existing GitHub Pages sources work too.
+2. Select **Stash Custom Links**, install it and refresh the browser. No extra service or theme is required.
+3. Use **Installed Plugins** for future updates. If you already use a different source, update from that source when available. Avoid installing a second copy.
+
+### Manual fallback
+
+**From a ZIP** — Extract [stash_custom_links.zip](dist/stash_custom_links.zip) to a new folder named `stash_custom_links` under the Stash plugins directory. The manifest, CSS and JavaScript files belong directly in that folder. Reload plugins in Stash and refresh your browser. Use only one installation method.
 
 ## Add a shortcut
 
