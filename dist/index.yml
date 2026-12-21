@@ -2,8 +2,8 @@
   name: Stash Custom Links
   metadata:
     description: Configurable navigation shortcuts for Stash.
-  version: "1.1.1"
-  date: "2026-12-21 07:04:00"
+  version: "1.2.0"
+  date: "2026-12-21 07:36:00"
   path: stash_custom_links.zip
-  sha256: 5f377488577cec979a874f6708c3763660791d7bc0b8b3562ad2cca911efc498
+  sha256: 3568020b3749ceae9dca00458d8a12e4a8de46910cdbe3afd9bc7afcd34981bc
   requires: []

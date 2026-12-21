@@ -23,10 +23,9 @@ digest = sha256(archive.read_bytes()).hexdigest()
   metadata:
     description: Configurable navigation shortcuts for Stash.
   version: "{version}"
-  date: "2026-12-21 07:04:00"
+  date: "2026-12-21 07:36:00"
   path: {archive.name}
   sha256: {digest}
   requires: []
 """, encoding="utf8", newline="\n")
 print(version, digest)
-

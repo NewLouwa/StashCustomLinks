@@ -1,6 +1,6 @@
 name: Stash Custom Links
 description: Organize plugins, pin actions and add three links. / Classez les plugins, épinglez des actions et ajoutez trois liens.
-version: 1.1.1
+version: 1.2.0
 ui:
   css:
     - organizer.css
@@ -8,6 +8,10 @@ ui:
     - organizer.js
     - links.js
 settings:
+  defaultLayout:
+    displayName: "Default layout / Classement par défaut"
+    description: "Optional JSON preset for new browsers. Use Organize for personal choices. / Préréglage JSON facultatif. Utilisez Organiser pour vos choix personnels."
+    type: STRING
   disableOrganizer:
     displayName: "Links only / Liens uniquement"
     description: "Keep the original navigation layout / Conserver la navigation d’origine"

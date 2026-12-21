@@ -1,6 +1,6 @@
 # Stash Custom Links
 
-[Français](fr/README.md) · Version 1.1.1
+[Français](fr/README.md) · Version 1.2.0
 
 Add up to three shortcuts to the Stash navigation menu. Each opens in a new tab. The plugin runs in the browser and needs no server process, Python or Node.js at runtime.
 
@@ -12,7 +12,9 @@ Open the **☰** menu and select **Organize** next to the first category. This f
 
 1. **Create a category** by typing its name in the field beside a shortcut. Enter `Players` for Stash-VR and select the same name for Audio. Enter `Tools` for Stats.
 2. **Move a shortcut** with **↑** and **↓**. Move Stash-VR above Audio to put it first. To show Tools first, move Stats above both players. The first occurrence of each category determines its position.
-3. **Pin shortcuts** by checking their boxes. Choose **Save**.
+3. Check **Main** to display a shortcut after the native library entries. Clear it to return to its previous category. **Bar** independently pins the shortcut when the menu is closed. Select **Save**. Both choices are local to this browser.
+
+Administrators can optionally set **Default layout** to a JSON preset such as `{"primary":["Audio","GIFs"],"groups":{"Players":["Audio","GIFs","TV"]}}`. Names must match detected labels exactly. Existing browser choices take priority. No custom CSS or JavaScript is needed.
 
 ![Shortcut editor with Stash-VR and Audio checked, Stats unchecked and arrows to reorder each item](images/organize.png)
 

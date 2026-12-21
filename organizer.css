@@ -1,4 +1,8 @@
 body .top-nav.scl-nav .scl-source, body .scl-nav .scl-pins[hidden], .scl-panel:empty {display:none!important}
+body .top-nav.scl-nav.navbar .navbar-collapse>.navbar-nav:first-child>.nav-link.scl-source {display:none!important}
+body .top-nav.scl-nav .scl-primary .scl-item {flex-direction:column;width:100%;height:100%;white-space:normal;overflow-wrap:anywhere;gap:4px;padding:10px 4px!important}
+body .top-nav.scl-nav .scl-primary .scl-name {max-width:100%}
+body .top-nav.scl-nav .scl-primary .scl-item>.nav-menu-icon {display:block!important;line-height:1;margin:0!important}
 body .top-nav.scl-nav .nav-menu-toggle {display:block!important;flex:none;position:sticky;left:0;order:-1;background:var(--surface,#243746);z-index:3}
 body .top-nav.scl-nav .navbar-buttons {min-width:0;overflow-x:auto;scrollbar-width:thin;align-items:center;justify-content:safe flex-end;flex-wrap:nowrap}
 body .top-nav.scl-nav .navbar-buttons>* {flex:none}
@@ -13,7 +17,8 @@ body .top-nav.scl-nav .navbar-collapse.collapse:not(.show) {display:none!importa
  body:has(.scl-nav .ember-search) {padding-top:68px!important}
  body .top-nav.scl-nav .navbar-collapse>.navbar-nav:not(:first-child)>.nav-utility:is([href="/stats"],[href="/settings"],[href*="opencollective.com/stashapp"],:has([data-icon="circle-question"])) {display:none!important}
  body .top-nav.scl-nav .navbar-collapse {position:absolute;top:100%;left:0;right:0;box-shadow:0 10px 24px #0006;max-height:calc(100dvh - 70px)}
- body .top-nav.scl-nav .navbar-collapse>.navbar-nav:first-child {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,960px);margin:8px auto}
+ body .top-nav.scl-nav .navbar-collapse>.navbar-nav:first-child {display:grid!important;grid-template-columns:repeat(var(--scl-columns,6),minmax(0,1fr));width:min(100%,1152px);max-width:100%;min-width:0!important;margin:8px auto}
+ body .top-nav.scl-nav .navbar-collapse>.navbar-nav:first-child>.nav-link {max-width:100%!important;width:100%!important;padding-inline:0!important}
  body .top-nav.scl-nav .navbar-collapse .nav-link .btn {display:flex!important;width:100%;height:auto!important;flex-direction:column;padding:10px!important;text-transform:none;white-space:normal;font-size:14px}
  body .top-nav.scl-nav .navbar-collapse .nav-link .nav-menu-icon {display:block!important;height:30px;width:34px;margin:0 0 7px!important}
 }
@@ -29,12 +34,18 @@ body .top-nav.scl-nav .navbar-collapse.collapse:not(.show) {display:none!importa
 body .scl-nav .scl-item>:first-child {display:block!important;width:1.2em;height:1em;font-size:28px;line-height:1;margin:0!important}
 .scl-pins {padding-left:6px;white-space:nowrap;gap:2px}
 body .scl-nav .scl-pins .scl-item>:first-child {font-size:16px}
-.scl-dialog {background:var(--surface,#233643);color:#f4f7fa;border:1px solid #ffffff30;border-radius:12px;padding:22px;width:min(640px,96vw);max-height:90dvh;box-shadow:0 14px 60px #0007}
+.scl-dialog {--scl-bg:var(--surface,#233643);background:var(--scl-bg);color:#f4f7fa;border:1px solid #ffffff30;border-radius:12px;padding:22px;width:min(760px,96vw);max-height:90dvh;box-shadow:0 14px 60px #0007}
 .scl-dialog::backdrop {background:#050a10b8}
 .scl-dialog p {font-size:14px;opacity:.82}
-.scl-list {max-height:48dvh;overflow:auto}
-.scl-head {padding-bottom:8px;color:var(--ember,#aacce0)}
-.scl-row {display:grid;grid-template-columns:1fr 40% 34px 34px;gap:5px;border-top:1px solid #ffffff1f;align-items:center;padding:7px 0}
+.scl-list {max-height:55dvh;overflow:auto}
+.scl-row,.scl-head {display:grid;grid-template-columns:minmax(0,1fr) 98px 64px 35% 34px 34px;gap:5px;align-items:center;padding:7px 0}
+.scl-head {position:sticky;top:0;z-index:1;background:var(--scl-bg);color:var(--ember,#aacce0);font-size:11px;letter-spacing:.6px}
+.scl-head span:nth-child(2),.scl-head span:nth-child(3),.scl-row input[type=checkbox] {justify-self:center}
+.scl-head span:last-child {grid-column:5/7;text-align:center}
+.scl-row {border-top:1px solid #ffffff1f}
+.scl-dialog .scl-row .form-control:disabled {background:transparent!important;color:#aab4bf!important;border-color:transparent!important;opacity:1;font-style:italic}
+.scl-row label,.scl-row input[type=checkbox] {cursor:pointer}
+.scl-row:has(.scl-main-check:checked) label {color:var(--ember,#aacce0)}
 .scl-row label {margin:0;overflow-wrap:anywhere;min-width:0}
 .scl-row input[type=checkbox] {width:17px;height:17px;flex:none;accent-color:var(--ember,#56b8ec)}
 .scl-row .btn {padding:4px;font-size:19px;color:inherit}
@@ -42,7 +53,13 @@ body .scl-nav .scl-pins .scl-item>:first-child {font-size:16px}
 @media(max-width:767px){
  .scl-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
  .scl-dialog {padding:12px}
- .scl-row {font-size:13px;grid-template-columns:1fr 36% 26px 26px}
+ .scl-row,.scl-head {grid-template-columns:minmax(0,1fr) 75px 48px 27px 27px;gap:3px}
+ .scl-row {font-size:13px}
+ .scl-head {font-size:10px;letter-spacing:0}
+ .scl-head span:nth-child(4) {display:none}
+ .scl-head span:last-child {grid-column:4/6}
+ .scl-row .form-control {grid-column:1/-1;grid-row:2}
+ .scl-row .form-control:disabled {display:none}
  .scl-row .form-control {font-size:13px;padding:5px}
  .scl-nav .scl-item.btn {font-size:12px;padding:6px}
  .scl-nav .scl-pins .scl-item:has(svg) .scl-name {display:none}

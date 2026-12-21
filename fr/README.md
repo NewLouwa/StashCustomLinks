@@ -1,6 +1,6 @@
 # Stash Custom Links
 
-[English](../README.md) · Version 1.1.1
+[English](../README.md) · Version 1.2.0
 
 Ajoutez jusqu’à trois raccourcis au menu de navigation de Stash. Chaque lien ouvre un nouvel onglet. Le plugin fonctionne dans le navigateur sans service supplémentaire, Python ou Node.js.
 
@@ -12,7 +12,9 @@ Ouvrez le menu **☰** puis cliquez sur **Organiser** à droite de la première 
 
 1. **Créez une catégorie** en saisissant son nom dans le champ à droite du raccourci. Tapez `Lecteurs` pour Stash-VR, puis sélectionnez ce même nom pour Audio. Tapez `Outils` pour Stats.
 2. **Déplacez un raccourci** avec **↑** et **↓**. Remontez Stash-VR au-dessus d’Audio pour le placer en premier. Pour afficher Outils avant Lecteurs, remontez Stats au-dessus des deux lecteurs. La première ligne de chaque catégorie détermine sa position.
-3. **Épinglez les raccourcis** en cochant leur case, puis cliquez sur **Enregistrer**.
+3. Cochez **Principale** pour placer un raccourci après les catégories natives. Décochez-la pour retrouver sa catégorie précédente. **Barre** permet de le garder visible quand le menu est fermé. Les deux cases sont indépendantes. Cliquez sur **Enregistrer** pour conserver vos choix dans ce navigateur.
+
+Le paramètre **Classement par défaut** accepte un préréglage JSON facultatif, par exemple `{"primary":["Audio","GIFs"],"groups":{"Lecture":["Audio","GIFs","TV"]}}`. Les noms doivent correspondre aux libellés détectés. Les choix déjà enregistrés dans le navigateur restent prioritaires. Aucun CSS ni JavaScript personnalisé requis.
 
 ![Fenêtre de classement avec Stash-VR et Audio cochés, Stats décoché et les flèches de déplacement à droite](images/organize.png)
 

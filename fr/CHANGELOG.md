@@ -2,6 +2,10 @@
 
 [English](../CHANGELOG.md)
 
+## 1.2.0
+
+Organiser permet de choisir indépendamment Principale et Barre. Chaque raccourci conserve sa catégorie précédente. Un classement par défaut peut être défini pour les nouveaux navigateurs.
+
 ## 1.1.1
 
 Détection du bouton Random, affichage du nom complet de Face Gallery et prise en charge du clic droit. Les commandes en double de Watermarks et Partial Dup sont regroupées en conservant les favoris et catégories enregistrés.
