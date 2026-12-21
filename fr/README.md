@@ -6,7 +6,19 @@ Ajoutez jusqu’à trois raccourcis au menu de navigation de Stash. Chaque lien 
 
 ## Organiser le menu
 
-Ouvrez le menu de Stash puis **Organiser** dans la première catégorie. Cochez les raccourcis à garder dans la barre quand le menu est fermé. Le menu ouvert réunit toutes les entrées par catégorie. Saisissez un nom ou sélectionnez un nom existant. Les flèches changent l’ordre des favoris et des entrées dans chaque catégorie. La première entrée de chaque catégorie détermine l’ordre des catégories. Cliquez sur **Enregistrer**.
+Ouvrez le menu **☰** puis cliquez sur **Organiser** à droite de la première catégorie. Cette fonction est disponible à partir de la version 1.1.0. Si le bouton manque, vérifiez que **Liens uniquement** est désactivé puis actualisez la page.
+
+![Menu ouvert avec le bouton Organiser à droite de Lecteurs et la catégorie Outils en dessous](images/menu.png)
+
+1. **Créez une catégorie** en saisissant son nom dans le champ à droite du raccourci. Tapez `Lecteurs` pour Stash-VR, puis sélectionnez ce même nom pour Audio. Tapez `Outils` pour Stats.
+2. **Déplacez un raccourci** avec **↑** et **↓**. Remontez Stash-VR au-dessus d’Audio pour le placer en premier. Pour afficher Outils avant Lecteurs, remontez Stats au-dessus des deux lecteurs. La première ligne de chaque catégorie détermine sa position.
+3. **Épinglez les raccourcis** en cochant leur case, puis cliquez sur **Enregistrer**.
+
+![Fenêtre de classement avec Stash-VR et Audio cochés, Stats décoché et les flèches de déplacement à droite](images/organize.png)
+
+Refermez le menu. Stash-VR et Audio restent dans la barre dans cet ordre. Stats reste accessible dans le menu déplié.
+
+![Barre de navigation repliée avec Stash-VR suivi d’Audio](images/bar.png)
 
 Les préférences (dont les adresses des liens classés) restent dans le stockage local du navigateur pour cette origine, partagé entre comptes du même profil. Évitez les URL avec des secrets. Les boutons absents restent mémorisés. Le mode **Liens uniquement** restaure la présentation d’origine après actualisation. Stash natif suffit. Ember est facultatif.
 

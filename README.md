@@ -6,7 +6,19 @@ Add up to three shortcuts to the Stash navigation menu. Each opens in a new tab.
 
 ## Organize the menu
 
-Open the Stash menu and choose **Organize** beside the first category. Check shortcuts to keep in the closed bar. The expanded menu shows all entries by category. Type a category name or select an existing one. Arrows order the pins and entries within each category. The first entry in each category sets category order. Select **Save**.
+Open the **☰** menu and select **Organize** next to the first category. This feature requires version 1.1.0 or later. If the button is missing, check that **Links only** is off and reload the page.
+
+![Expanded menu with the Organize button next to Players and two categories](images/menu.png)
+
+1. **Create a category** by typing its name in the field beside a shortcut. Enter `Players` for Stash-VR and select the same name for Audio. Enter `Tools` for Stats.
+2. **Move a shortcut** with **↑** and **↓**. Move Stash-VR above Audio to put it first. To show Tools first, move Stats above both players. The first occurrence of each category determines its position.
+3. **Pin shortcuts** by checking their boxes. Choose **Save**.
+
+![Shortcut editor with Stash-VR and Audio checked, Stats unchecked and arrows to reorder each item](images/organize.png)
+
+Close the menu. Stash-VR and Audio stay on the bar in that order. Stats remains available in the expanded menu.
+
+![Closed navigation bar with Stash-VR followed by Audio](images/bar.png)
 
 Preferences (including organized link URLs) use browser local storage for this origin, shared by accounts in the same browser profile. Avoid URLs containing secrets. Missing buttons retain their preferences. Enable **Links only** and reload to restore the original layout. Works with stock Stash. Ember is optional.
 
