@@ -1,6 +1,6 @@
 # Stash Custom Links
 
-[Français](fr/README.md) · Version 1.1.0
+[Français](fr/README.md) · Version 1.1.1
 
 Add up to three shortcuts to the Stash navigation menu. Each opens in a new tab. The plugin runs in the browser and needs no server process, Python or Node.js at runtime.
 

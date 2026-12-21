@@ -1,6 +1,6 @@
 name: Stash Custom Links
 description: Organize plugins, pin actions and add three links. / Classez les plugins, épinglez des actions et ajoutez trois liens.
-version: 1.1.0
+version: 1.1.1
 ui:
   css:
     - organizer.css

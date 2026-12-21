@@ -1,6 +1,6 @@
 # Stash Custom Links
 
-[English](../README.md) · Version 1.1.0
+[English](../README.md) · Version 1.1.1
 
 Ajoutez jusqu’à trois raccourcis au menu de navigation de Stash. Chaque lien ouvre un nouvel onglet. Le plugin fonctionne dans le navigateur sans service supplémentaire, Python ou Node.js.
 

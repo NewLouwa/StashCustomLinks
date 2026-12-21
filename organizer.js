@@ -34,9 +34,15 @@
     function inspect(root) {
       if (root === pins || root === panel || root.matches(".nav-menu-toggle,.navbar-toggler,.dropdown,form,[hidden]") ||
           root.querySelector("input,select,[data-action=new],.donate,.dropdown-menu,.nav-menu-toggle")) return;
-      const target = root.matches(control) ? root : root.querySelector(control);
+      let target = root.matches(control) ? root : root.querySelector(control);
       if (!target || target.matches("[data-action=new],[aria-haspopup]") ||
           [...root.querySelectorAll(control)].some(n => !target.contains(n))) return;
+      // Some extensions wrap their button in a non-navigating anchor.
+      if (/^javascript:\s*void\s*\(\s*0\s*\)\s*;?$/i.test(target.getAttribute("href") || "")) {
+        const inner = target.querySelectorAll("button");
+        if (inner.length !== 1) return;
+        target = inner[0];
+      }
       const href = target.getAttribute("href");
       let id;
       if (href && href !== "#") {
@@ -50,7 +56,7 @@
       }
       const svg = root.querySelector("svg");
       if (!id && ["circle-question","question-circle","right-from-bracket","sign-out-alt","gear","magnifying-glass"].includes(svg?.dataset.icon)) return;
-      const label = (target.querySelector("span:not(svg span)")?.textContent.trim() ||
+      const label = (target.querySelector("span:not(svg span):not([aria-hidden=true])")?.textContent.trim() ||
         target.getAttribute("aria-label") || target.title || target.textContent.trim() ||
         root.title || root.querySelector("[title]")?.getAttribute("title") || root.getAttribute("aria-label") || "").trim();
       if (!label) return;
@@ -69,6 +75,12 @@
       icon.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
       icon.setAttribute("aria-hidden", "true");
       b.append(icon, node("span", "scl-name", item.label));
+      if (item.target.classList.contains("faceid-ext-nav-link")) {
+        b.oncontextmenu = e => {
+          e.preventDefault();
+          item.target.dispatchEvent(new MouseEvent("contextmenu", {bubbles:true,cancelable:true,button:2}));
+        };
+      }
       return b;
     }
     function groups(list) {
@@ -164,7 +176,30 @@
           ["id","target","label","svg","disabled"].every(k => x[k] === previous[i][k]))) return;
       previous = found;
       const unique = new Map();
-      for (const x of found) if (!unique.has(x.id)) unique.set(x.id,x);
+      // Stash repeats UtilityItems at two breakpoints. A tile may use a
+      // short label while both its title and the utility title match.
+      const titles = new Map();
+      for (const x of found) {
+        const title = x.target.title || x.root.title;
+        if (title && !x.root.matches(".nav-utility") && x.id.startsWith("action:")) titles.set(title,x);
+      }
+      const aliases = new Map();
+      for (const x of found) {
+        const tile = x.root.matches(".nav-utility") && x.id.startsWith("action:") && titles.get(x.target.title);
+        if (tile && tile.id !== x.id) aliases.set(x.id,tile.id);
+        else if (!unique.has(x.id)) unique.set(x.id,x);
+      }
+      for (const [alias,id] of aliases) {
+        const old = saved.find(s => s.id === alias);
+        const current = saved.find(s => s.id === id);
+        if (!old || !current) {
+          if (old) old.id = id;
+          continue;
+        }
+        current.pin ||= old.pin;
+        current.group ||= old.group;
+        saved = saved.filter(s => s !== old);
+      }
       items = [];
       for (const s of saved) {
         if (unique.has(s.id)) items.push({...unique.get(s.id), group:s.group, pin:!!s.pin});
